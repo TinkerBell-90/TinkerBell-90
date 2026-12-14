@@ -8,13 +8,13 @@
 
 <p>
   <a href="https://jordan-s.org"><img src="https://img.shields.io/badge/Portfolio-jordan--s.org-f0a83a?style=flat-square" alt="Portfolio" /></a>
-  <a href="mailto:contact@jordan-s.org"><img src="https://img.shields.io/badge/Email-contact%40jordan--s.org-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="mailto:contact@jordan-s.org"><img src="https://img.shields.io/badge/Email-contact%40jordan--s.org-555555?style=flat-square" alt="Email" /></a>
   <a href="https://fr.linkedin.com/in/jordan-serafini-63b9b2177"><img src="https://img.shields.io/badge/LinkedIn-Jordan%20Serafini-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 </p>
 
 </div>
 
-AI engineer and full-stack dev based in France. Most of my time goes into NestJS backends, React Native apps and, more and more, ML pipelines. I just finished a level 7 programme (French RNCP framework, equivalent to master's level) in AI and machine learning, the Machine Learning Engineer track at Liora (ex DataScientest), with a Mines Paris - PSL Executive Education certificate, on top of a Concepteur Développeur d'Applications title (RNCP 6).
+Most of my time goes into NestJS backends, React Native apps and, more and more, ML pipelines. In 2026 I finished a level 7 programme (French RNCP framework, equivalent to master's level) in AI and machine learning, the Machine Learning Engineer track at Liora (ex DataScientest), with a Mines Paris - PSL Executive Education certificate, on top of a Concepteur Développeur d'Applications title (RNCP 6).
 
 Most of my production work (ERP integrations, internal data platform, mobile apps) lives in private repos for clients or my employer, so the public side here is mostly side projects and school work. Happy to walk through the private architecture in a call.
 
@@ -54,13 +54,13 @@ flowchart LR
     <td width="50%" valign="top">
       <h4>🔔 Proactive, and able to stop</h4>
       It speaks first, then learns from what I ignore or reject.<br/><br/>
-      <sub>341 suggestions in 30 days, 17 explicitly rejected.</sub><br/>
+      <sub>133 suggestions in 30 days, 40 turned into tasks, 11 dismissed without becoming one.</sub><br/>
       <a href="https://github.com/TinkerBell-90/aura-core/blob/main/docs/proactive.md">Read the case study</a>
     </td>
     <td width="50%" valign="top">
       <h4>🌙 Night loop with mandatory review</h4>
       Autonomous sessions overnight. A model-free gate (parse and dry-run merge) decides what lands.<br/><br/>
-      <sub>218 missions over 28 nights, 39 % with an effect someone else verified, 0 reverts.</sub><br/>
+      <sub>146 missions over 29 nights, 54 % with an effect someone else verified, 1 revert.</sub><br/>
       <a href="https://github.com/TinkerBell-90/aura-core/blob/main/docs/night-loop.md">Read the case study</a>
     </td>
   </tr>
@@ -68,13 +68,13 @@ flowchart LR
     <td width="50%" valign="top">
       <h4>📓 A vault Claude keeps current</h4>
       Markdown notes with generated sections that scripts and sessions rewrite instead of piling up.<br/><br/>
-      <sub>875 notes, 1 finding in 187 checked claims.</sub><br/>
+      <sub>5,304 notes, 0 findings in 584 checked claims.</sub><br/>
       <a href="https://github.com/TinkerBell-90/aura-core/blob/main/docs/vault.md">Read the case study</a>
     </td>
     <td width="50%" valign="top">
       <h4>📱 Phone, watch and desktop mascot</h4>
       Three clients on one server: notifications, phone actions, chat, a mascot that talks first.<br/><br/>
-      <sub>About 16.9k lines of Kotlin, 333 unit tests across the phone and watch apps.</sub><br/>
+      <sub>About 23k lines of Kotlin, 548 unit tests across the phone and watch apps.</sub><br/>
       <a href="https://github.com/TinkerBell-90/aura-core/blob/main/docs/mobile-and-mascot.md">Read the case study</a>
     </td>
   </tr>
@@ -84,26 +84,26 @@ flowchart LR
 
 | Repo | What it is | Verified |
 |---|---|---|
-| [**aura-core**](https://github.com/TinkerBell-90/aura-core) | Hybrid memory (SQLite + sqlite-vec + FTS5, RRF fusion), a retrieval benchmark (recall@3, MRR) and a markdown-driven scheduler | 65 tests pass in a fresh venv |
-| [**aura-android**](https://github.com/TinkerBell-90/aura-android) | Phone app (Expo + a Kotlin native module) and Wear OS app. The backend is not included | 260 Kotlin tests (phone module) and 73 (watch) pass |
+| [**aura-core**](https://github.com/TinkerBell-90/aura-core) | Hybrid memory (SQLite + sqlite-vec + FTS5, RRF fusion), a retrieval benchmark (recall@3, MRR) and a markdown-driven scheduler | 147 tests pass in a fresh venv |
+| [**aura-android**](https://github.com/TinkerBell-90/aura-android) | Phone app (Expo + a Kotlin native module) and Wear OS app. The backend is not included | Watch: 124 Kotlin tests pass. Phone module: 424 tests counted, the last full run (260 tests, 2026-10-05) passed |
 
 <details>
 <summary><b>What did not work (and what I am doing about it)</b></summary>
 
 <br/>
 
-- The error-fixing mission is the most frequent one (87 of 218 runs) and has no verified effect.
+- The error-fixing mission was the most frequent one in September (87 of 218 runs) and had no verified effect. Over the last 30 days it ran 6 times out of 146, still with none.
 - The scheduler was down for about 32 hours in September, with no alert. It is now watched by something outside it.
 - The review gate checks syntax and merge conflicts, not meaning.
-- The overnight loop costs real money. **Next piece of work: cut that cost and make each mission count**, measured as cost per verified effect.
+- The overnight loop costs real money, so in October I set out to cut that cost and make each mission count. On the same measure, the median night went from 13.7 to 7.7 USD and the cost per verified effect from 4.96 to 2.25 USD (list-price equivalent, not an invoice). I have not isolated what did it. Since 11 December the context a session starts with is half as big (88k to 44k tokens), the model is picked by type of task, and a local model takes over when the usage limit cuts a session. That is too recent to show in the figures.
 
 </details>
 
-<sub>All figures: my private instance, measured on 2026-10-05 over the previous 30 days. Sources and caveats are in the case studies.</sub>
+<sub>All figures: my private instance, measured on 2026-12-14 over the previous 30 days (code and test counts: whole repositories, same day). Sources and caveats are in the case studies, which keep the October figures and carry a dated update note.</sub>
 
 ## Work: connecting an ERP, a phone system and a ticketing tool
 
-At SLI (a business-software company, permanent contract since September 2026) most of my work is making systems talk that were never designed to. Everything below is private code for my employer, so these are diagrams and **fictional examples**, no real data. They show what each piece does and how it works.
+At SLI (an IT services company in Annecy: equipment, networks and telephony first, then custom development and EBP software; permanent contract since September 2026) most of my work is making systems talk that were never designed to. Everything below is private code for my employer, so these are diagrams and **fictional examples**, no real data. They show what each piece does and how it works.
 
 ### 1. Two-way sync with a closed ERP
 
@@ -215,9 +215,9 @@ draft: "Hello, ... [to confirm: delivery date]"
 
 **[MLOps Météo](https://github.com/TinkerBell-90/MLOps_Meteo)** - rain prediction on Australian weather data. The model is deliberately simple, the real subject is the MLOps lifecycle: reproducible training, MLflow tracking and registry, a FastAPI serving layer, DVC for data versioning, the whole thing in Docker Compose.
 
-**Internal data platform** *(private, employer)* - a data-driven analytics layer on top of our EBP ERP. Bronze/silver/gold medallion ETL on PostgreSQL, fed from SQL Server, with several ML models in production: budget overrun prediction (CatBoost/XGBoost/LightGBM stacking, R² ~0.88), billing and project anomaly detection (Isolation Forest), revenue forecasting (Prophet). NestJS for the ETL and API, a decoupled FastAPI service for inference, Next.js dashboards on top.
+**Internal data platform** *(private, employer)* - the analytics and ML layer on top of our EBP ERP: medallion ETL on PostgreSQL, NestJS, Next.js dashboards and a separate FastAPI inference service. What the models predict is in [section 4 of Work](#4-analytics-and-ml-on-the-erp-data).
 
-**EBP App** *(private, client)* - a full ERP suite used daily by field technicians: NestJS 11 API (61 modules, 720 endpoints), Next.js back-office, Expo mobile app with offline-first sync on WatermelonDB. The tricky part is a non-destructive bidirectional sync with a closed ERP (EBP, over MSSQL) and a NinjaOne RMM integration. See [the work section above](#work-connecting-an-erp-a-phone-system-and-a-ticketing-tool) for how the integrations work.
+**EBP App** *(private, employer)* - the ERP suite our field technicians use daily: NestJS 11 API (75 modules, about 980 endpoints), Next.js back-office, Expo mobile app with offline-first sync on WatermelonDB. The EBP and NinjaOne integrations are in [the Work section](#work-connecting-an-erp-a-phone-system-and-a-ticketing-tool).
 
 **SportPoint** *(private)* - a sports coaching and community app. Microservices on NestJS behind an API gateway (auth, coaching, spots, chat, notifications), PostgreSQL/Prisma, and a React Native / Expo app. Where I practice splitting a monolith mindset into services.
 
